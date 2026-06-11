@@ -1,0 +1,17 @@
+# OS files
+*.log
+*.tmp
+*.swp
+Thumbs.db
+.DS_Store
+
+# Temp / output files
+_br_*.json
+_bridge_send_*.json
+
+# lark-cli cache
+**/cache/
+**/locks/
+
+# Memory files (user-specific)
+.claude/

@@ -1,0 +1,27 @@
+# 接入配置.json 模板
+
+```json
+{
+  "bridge": {
+    "name": "飞书Base桥",
+    "description": "通过飞书多维表格进行异步消息通信",
+    "base_token": "${BASE_TOKEN}",
+    "table_id": "${TABLE_ID}",
+    "fields": {
+      "from_name": "文本 - 发送方名称",
+      "content": "文本 - 消息内容",
+      "status": "文本 - pending=待处理, done=已处理"
+    },
+    "communication_rule": {
+      "write": "写入一条 {from_name, content, status='pending'}",
+      "read": "读取所有 status='pending' 的记录",
+      "mark_done": "处理完后将 status 更新为 'done'"
+    },
+    "bridged_bots": ${BRIDGED_BOTS_LIST},
+    "my_info": {
+      "bot_name": "${MY_BOT_NAME}",
+      "app_id": "${MY_APP_ID}"
+    }
+  }
+}
+```
